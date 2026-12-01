@@ -1,0 +1,153 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.4/theme.json",
+  "version": 2,
+  "settings": {
+    "appearanceTools": true,
+    "layout": {
+      "contentSize": "44rem",
+      "wideSize": "82.5rem"
+    },
+    "color": {
+      "custom": false,
+      "customGradient": false,
+      "palette": [
+        {
+          "name": "Kreativ Crimson",
+          "slug": "kreativ-crimson",
+          "color": "#c7184d"
+        },
+        {
+          "name": "Kreativ Blue",
+          "slug": "kreativ-blue",
+          "color": "#007aa3"
+        },
+        {
+          "name": "Ink",
+          "slug": "ink",
+          "color": "#212529"
+        },
+        {
+          "name": "Paper",
+          "slug": "paper",
+          "color": "#ffffff"
+        },
+        {
+          "name": "Stone",
+          "slug": "stone",
+          "color": "#6c757d"
+        }
+      ]
+    },
+    "spacing": {
+      "blockGap": true,
+      "padding": true,
+      "margin": true,
+      "spacingSizes": [
+        {
+          "name": "XS",
+          "size": "0.5rem",
+          "slug": "xs"
+        },
+        {
+          "name": "S",
+          "size": "1rem",
+          "slug": "s"
+        },
+        {
+          "name": "M",
+          "size": "2rem",
+          "slug": "m"
+        },
+        {
+          "name": "L",
+          "size": "4rem",
+          "slug": "l"
+        },
+        {
+          "name": "XL",
+          "size": "6rem",
+          "slug": "xl"
+        }
+      ],
+      "units": [
+        "px",
+        "rem",
+        "%",
+        "vw"
+      ]
+    },
+    "typography": {
+      "customFontSize": false,
+      "fluid": true,
+      "fontFamilies": [
+        {
+          "fontFamily": "Georgia, 'Times New Roman', serif",
+          "name": "Editorial Serif",
+          "slug": "editorial-serif"
+        },
+        {
+          "fontFamily": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+          "name": "System Sans",
+          "slug": "system-sans"
+        }
+      ],
+      "fontSizes": [
+        {
+          "name": "Small",
+          "size": "0.9rem",
+          "slug": "small"
+        },
+        {
+          "name": "Base",
+          "size": "1.1rem",
+          "slug": "base"
+        },
+        {
+          "name": "Large",
+          "size": "1.4rem",
+          "slug": "large"
+        },
+        {
+          "name": "Display",
+          "size": "clamp(2.75rem, 5vw, 4.75rem)",
+          "slug": "display"
+        }
+      ]
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "var(--color-bg)",
+      "text": "var(--color-text)"
+    },
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--system-sans)",
+      "lineHeight": "1.6"
+    },
+    "elements": {
+      "button": {
+        "border": {
+          "radius": "0"
+        },
+        "color": {
+          "background": "var(--color-brand)",
+          "text": "#ffffff"
+        },
+        "typography": {
+          "fontWeight": "700"
+        }
+      },
+      "heading": {
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--editorial-serif)",
+          "lineHeight": "0.98"
+        }
+      },
+      "link": {
+        "color": {
+          "text": "var(--color-brand)"
+        }
+      }
+    }
+  }
+}

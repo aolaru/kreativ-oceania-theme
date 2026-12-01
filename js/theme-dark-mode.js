@@ -7,6 +7,10 @@
         var settings = window.kreativCoreSettings || {};
         var root = document.documentElement;
 
+        if (false === settings.darkModeEnabled) {
+            return;
+        }
+
         try {
             storage = window.localStorage;
         } catch (error) {

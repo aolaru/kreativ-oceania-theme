@@ -1,0 +1,534 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Kreativ Core 1.1.0\n"
+"Report-Msgid-Bugs-To: https://kreativwp.com/\n"
+"POT-Creation-Date: 2026-12-01 00:00+0200\n"
+"PO-Revision-Date: 2026-12-01 00:00+0200\n"
+"Last-Translator: Kreativ WP <hello@kreativwp.com>\n"
+"Language-Team: Romanian <ro@li.org>\n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n==1 ? 0 : (n==0 || (n%100>0 && n%100<20)) ? 1 : 2;\n"
+
+msgid "Primary Menu"
+msgstr "Meniu principal"
+
+msgid "Footer Menu"
+msgstr "Meniu subsol"
+
+msgid "Kreativ crimson"
+msgstr "Roșu Kreativ"
+
+msgid "Kreativ blue"
+msgstr "Albastru Kreativ"
+
+msgid "Toggle dark mode"
+msgstr "Comută modul întunecat"
+
+msgid "Toggle submenu"
+msgstr "Comută submeniul"
+
+msgid "Menu"
+msgstr "Meniu"
+
+msgid "Close menu"
+msgstr "Închide meniul"
+
+msgid "An editorial-first WordPress site."
+msgstr "Un site WordPress axat pe conținut editorial."
+
+msgid "Latest posts"
+msgstr "Cele mai recente articole"
+
+#. translators: 1: current year, 2: site title.
+msgid "© %1$s %2$s"
+msgstr "© %1$s %2$s"
+
+msgid "Featured"
+msgstr "Recomandat"
+
+msgid "Page"
+msgstr "Pagină"
+
+#. translators: 1: publication date, 2: linked post categories.
+msgid "Published on %1$s in %2$s."
+msgstr "Publicat la %1$s în %2$s."
+
+#. translators: %s: publication date.
+msgid "Published on %s."
+msgstr "Publicat la %s."
+
+msgid "Read article"
+msgstr "Citește articolul"
+
+msgid "Previous"
+msgstr "Anterior"
+
+msgid "Next"
+msgstr "Următor"
+
+msgid "Brand"
+msgstr "Identitate vizuală"
+
+msgid "Layout"
+msgstr "Aranjament"
+
+msgid "Header"
+msgstr "Antet"
+
+msgid "Archive and content"
+msgstr "Arhivă și conținut"
+
+msgid "Footer"
+msgstr "Subsol"
+
+msgid "Show theme related posts on single posts"
+msgstr "Afișează articole similare pe articole individuale"
+
+msgid "Disable this if another plugin or custom system handles related posts."
+msgstr "Dezactivează această opțiune dacă un alt modul sau sistem gestionează articolele similare."
+
+msgid "Featured category slugs"
+msgstr "Identificatori de categorii recomandate"
+
+msgid "Optional comma-separated category slugs for the homepage sections. Leave empty to use the most active categories automatically."
+msgstr "Identificatori opționali de categorii, separați prin virgulă, pentru secțiunile paginii principale. Lasă gol pentru a folosi automat cele mai active categorii."
+
+msgid "Footer text"
+msgstr "Text în subsol"
+
+msgid "Optional footer note shown below the footer menu."
+msgstr "Notă opțională afișată sub meniul din subsol."
+
+msgid "Copyright line"
+msgstr "Linie de drepturi de autor"
+
+msgid "Leave empty for the default. Use {year} and {site_title} as dynamic placeholders."
+msgstr "Lasă gol pentru valoarea implicită. Folosește {year} și {site_title} ca substituenți dinamici."
+
+msgid "Blog archive heading"
+msgstr "Titlu pentru arhiva blogului"
+
+msgid "Optional heading for the main posts archive. Leave empty to use “Latest posts”."
+msgstr "Titlu opțional pentru arhiva principală de articole. Lasă gol pentru a folosi „Cele mai recente articole”."
+
+msgid "Blog archive introduction"
+msgstr "Introducere pentru arhiva blogului"
+
+msgid "Optional introductory text below the main posts archive heading."
+msgstr "Text introductiv opțional sub titlul arhivei principale de articole."
+
+msgid "Accent color"
+msgstr "Culoare de accent"
+
+msgid "Archive spacing"
+msgstr "Spațiere în arhivă"
+
+msgid "Comfortable"
+msgstr "Lejeră"
+
+msgid "Compact"
+msgstr "Compactă"
+
+msgid "Design variation"
+msgstr "Variație de design"
+
+msgid "Choose the default visual direction for the theme."
+msgstr "Alege direcția vizuală implicită a temei."
+
+msgid "Journal"
+msgstr "Jurnal"
+
+msgid "Studio"
+msgstr "Studio"
+
+msgid "Portfolio"
+msgstr "Portofoliu"
+
+msgid "Show search in the header"
+msgstr "Afișează căutarea în antet"
+
+msgid "The search form remains available on search and no-results pages."
+msgstr "Formularul de căutare rămâne disponibil pe paginile de căutare și fără rezultate."
+
+msgid "Keep header visible while scrolling"
+msgstr "Păstrează antetul vizibil la derulare"
+
+msgid "Enable the dark mode switch"
+msgstr "Activează comutatorul pentru modul întunecat"
+
+msgid "Visitors can choose a dark appearance without changing their system preference."
+msgstr "Vizitatorii pot alege o aparență întunecată fără a modifica preferința sistemului."
+
+msgid "Reading width"
+msgstr "Lățimea zonei de citire"
+
+msgid "Controls the line length for pages and single posts."
+msgstr "Controlează lungimea rândurilor pentru pagini și articole individuale."
+
+msgid "Narrow"
+msgstr "Îngustă"
+
+msgid "Standard"
+msgstr "Standard"
+
+msgid "Wide"
+msgstr "Lată"
+
+msgid "Reading type size"
+msgstr "Dimensiunea textului de citire"
+
+msgid "Large"
+msgstr "Mare"
+
+msgid "Category"
+msgstr "Categorie"
+
+msgid "Tag"
+msgstr "Etichetă"
+
+msgid "Archive"
+msgstr "Arhivă"
+
+msgid "Author"
+msgstr "Autor"
+
+msgid "Search"
+msgstr "Căutare"
+
+msgid "Sort posts"
+msgstr "Sortează articolele"
+
+msgid "Latest"
+msgstr "Cele mai recente"
+
+msgid "Popular"
+msgstr "Populare"
+
+msgid "Category posts pagination"
+msgstr "Paginarea articolelor din categorie"
+
+msgid "Tag posts pagination"
+msgstr "Paginarea articolelor cu această etichetă"
+
+msgid "Archive pagination"
+msgstr "Paginarea arhivei"
+
+msgid "Author posts pagination"
+msgstr "Paginarea articolelor autorului"
+
+msgid "Search results pagination"
+msgstr "Paginarea rezultatelor căutării"
+
+msgid "No posts found in this category."
+msgstr "Nu s-au găsit articole în această categorie."
+
+msgid "No posts found with this tag."
+msgstr "Nu s-au găsit articole cu această etichetă."
+
+msgid "No posts found in this archive."
+msgstr "Nu s-au găsit articole în această arhivă."
+
+msgid "No posts by this author yet."
+msgstr "Acest autor nu are încă articole."
+
+msgid "View all"
+msgstr "Vezi toate"
+
+msgid "New"
+msgstr "Nou"
+
+msgid "Latest Posts"
+msgstr "Cele mai recente articole"
+
+msgid "Nothing found"
+msgstr "Nu s-a găsit nimic"
+
+msgid "The content you are looking for does not exist or may have been moved."
+msgstr "Conținutul pe care îl cauți nu există sau poate a fost mutat."
+
+msgid "Return to the home page"
+msgstr "Înapoi la pagina principală"
+
+msgid "No Comments"
+msgstr "Niciun comentariu"
+
+msgid "One Comment"
+msgstr "Un comentariu"
+
+msgid "% Comments"
+msgstr "% comentarii"
+
+msgid "to"
+msgstr "la"
+
+msgid "Comments are closed."
+msgstr "Comentariile sunt închise."
+
+msgid "Leave a comment"
+msgstr "Lasă un comentariu"
+
+msgid "Submit Comment"
+msgstr "Trimite comentariul"
+
+msgid "Search for:"
+msgstr "Caută:"
+
+msgid "Results for \"%s\""
+msgstr "Rezultate pentru „%s”"
+
+msgid "No results for \"%s\""
+msgstr "Niciun rezultat pentru „%s”"
+
+msgid "Try another keyword or browse the latest posts."
+msgstr "Încearcă un alt cuvânt-cheie sau răsfoiește cele mai recente articole."
+
+msgid "Pages:"
+msgstr "Pagini:"
+
+msgid "Tags:"
+msgstr "Etichete:"
+
+#. translators: %s: linked post author name.
+msgid "Written by %s."
+msgstr "Scris de %s."
+
+msgid "You might also like"
+msgstr "S-ar putea să îți placă și"
+
+msgid "Kreativ Callout"
+msgstr "Apel Kreativ"
+
+msgid "A concise callout with a heading, text, and button."
+msgstr "Un apel concis cu titlu, text și buton."
+
+msgid "Editorial introduction"
+msgstr "Introducere editorială"
+
+msgid "A lead-in for an essay, journal entry, or long-form story."
+msgstr "O introducere pentru un eseu, o însemnare de jurnal sau un text amplu."
+
+msgid "Feature story"
+msgstr "Articol principal"
+
+msgid "A large editorial feature with a clear call to action."
+msgstr "O secțiune editorială amplă, cu un îndemn clar la acțiune."
+
+msgid "Project case study"
+msgstr "Studiu de caz al proiectului"
+
+msgid "A project overview with clear context and outcomes."
+msgstr "O prezentare de proiect cu context și rezultate clare."
+
+msgid "Editorial pull quote"
+msgstr "Citat editorial evidențiat"
+
+msgid "A large pull quote for essays and feature stories."
+msgstr "Un citat evidențiat, de mari dimensiuni, pentru eseuri și articole principale."
+
+msgid "Newsletter invitation"
+msgstr "Invitație la newsletter"
+
+msgid "A quiet subscription prompt for the end of an article or page."
+msgstr "O invitație discretă de abonare, pentru finalul unui articol sau al unei pagini."
+
+msgid "Editorial home hero"
+msgstr "Secțiune principală editorială"
+
+msgid "A spacious home-page opening with two clear paths for readers."
+msgstr "O deschidere aerisită pentru pagina principală, cu două direcții clare pentru cititori."
+
+msgid "Journal query"
+msgstr "Interogare de jurnal"
+
+msgid "A three-column selection of recent journal entries."
+msgstr "O selecție pe trei coloane de însemnări recente din jurnal."
+
+msgid "Product spotlight"
+msgstr "Produs recomandat"
+
+msgid "A focused product or digital-download promotion for a shop or launch page."
+msgstr "O promovare concentrată a unui produs sau descărcări digitale pentru magazin ori pagină de lansare."
+
+msgid "Studio contact"
+msgstr "Contact studio"
+
+msgid "A contact invitation with room for availability and location details."
+msgstr "O invitație de contact cu spațiu pentru disponibilitate și detalii de localizare."
+
+msgid "404"
+msgstr "404"
+
+msgid "Kreativ Outline"
+msgstr "Contur Kreativ"
+
+msgid "Kreativ"
+msgstr "Kreativ"
+
+msgid "Make it yours"
+msgstr "Fă-l al tău"
+
+msgid "Add a short message that guides visitors to your most important content."
+msgstr "Adaugă un mesaj scurt care ghidează vizitatorii către conținutul tău cel mai important."
+
+msgid "Learn more"
+msgstr "Află mai multe"
+
+msgid "Field note"
+msgstr "Notă de teren"
+
+msgid "A considered beginning for your next story"
+msgstr "Un început atent pentru următoarea ta poveste"
+
+msgid "Use this introduction to set the pace, establish a point of view, and invite readers into the work."
+msgstr "Folosește această introducere pentru a stabili ritmul, a contura un punct de vedere și a invita cititorii în lucrare."
+
+msgid "Featured story"
+msgstr "Articol recomandat"
+
+msgid "Build a body of work that rewards a second look"
+msgstr "Construiește un corpus de lucru care merită privit a doua oară"
+
+msgid "A flexible feature section for a launch, essay, portfolio project, or important announcement."
+msgstr "O secțiune flexibilă pentru o lansare, un eseu, un proiect de portofoliu sau un anunț important."
+
+msgid "Read the story"
+msgstr "Citește povestea"
+
+msgid "Selected work"
+msgstr "Lucrări selectate"
+
+msgid "A project shaped around clarity and character"
+msgstr "Un proiect modelat de claritate și personalitate"
+
+msgid "The brief"
+msgstr "Brief-ul"
+
+msgid "Describe the problem, audience, and ambition in a few focused sentences."
+msgstr "Descrie problema, publicul și ambiția în câteva propoziții bine orientate."
+
+msgid "The outcome"
+msgstr "Rezultatul"
+
+msgid "Explain what changed and why the result matters for the people using it."
+msgstr "Explică ce s-a schimbat și de ce rezultatul contează pentru cei care îl folosesc."
+
+msgid "Make space for the idea that changes how the rest of the story is read."
+msgstr "Fă loc ideii care schimbă felul în care este citit restul poveștii."
+
+msgid "Name or source"
+msgstr "Nume sau sursă"
+
+msgid "Stay in the loop"
+msgstr "Rămâi la curent"
+
+msgid "A thoughtful note, delivered occasionally"
+msgstr "O notă atentă, trimisă din când în când"
+
+msgid "Use this space for your newsletter provider embed or a simple invitation to subscribe."
+msgstr "Folosește acest spațiu pentru integrarea furnizorului de newsletter sau pentru o invitație simplă de abonare."
+
+msgid "Subscribe"
+msgstr "Abonează-te"
+
+msgid "Independent publishing"
+msgstr "Publicare independentă"
+
+msgid "Ideas worth returning to"
+msgstr "Idei la care merită să revii"
+
+msgid "Create a deliberate front page for essays, projects, products, and the work behind them."
+msgstr "Creează o pagină principală atent construită pentru eseuri, proiecte, produse și munca din spatele lor."
+
+msgid "Read the journal"
+msgstr "Citește jurnalul"
+
+msgid "Explore the studio"
+msgstr "Explorează studioul"
+
+msgid "From the journal"
+msgstr "Din jurnal"
+
+msgid "Recent writing"
+msgstr "Texte recente"
+
+msgid "New release"
+msgstr "Lansare nouă"
+
+msgid "Give your next product a considered stage"
+msgstr "Oferă următorului tău produs o prezentare atentă"
+
+msgid "Use this section for a featured physical product, digital download, collection, or limited release."
+msgstr "Folosește această secțiune pentru un produs fizic recomandat, o descărcare digitală, o colecție sau o lansare limitată."
+
+msgid "View the product"
+msgstr "Vezi produsul"
+
+msgid "Add a product image or WooCommerce Product Image block here."
+msgstr "Adaugă aici o imagine de produs sau blocul WooCommerce Imagine produs."
+
+msgid "Start a conversation"
+msgstr "Începe o conversație"
+
+msgid "Tell us what you are making"
+msgstr "Spune-ne ce creezi"
+
+msgid "Share the outline of your project, preferred timing, and the best way to reach you."
+msgstr "Împărtășește pe scurt proiectul, calendarul preferat și cea mai bună metodă de a te contacta."
+
+msgid "Monday to Friday, 09:00–17:00"
+msgstr "Luni–vineri, 09:00–17:00"
+
+msgid "Post not found"
+msgstr "Articolul nu a fost găsit"
+
+msgid "The post you are looking for does not exist or has been moved. Please use the search form to find what you are looking for."
+msgstr "Articolul pe care îl cauți nu există sau a fost mutat. Folosește formularul de căutare pentru a găsi ceea ce cauți."
+
+msgid "This post is password protected. Enter the password to view comments."
+msgstr "Acest articol este protejat cu parolă. Introdu parola pentru a vedea comentariile."
+
+msgid "Edit"
+msgstr "Editează"
+
+msgid "Skip to content"
+msgstr "Sari la conținut"
+
+msgid "Toggle menu"
+msgstr "Comută meniul"
+
+msgid "Footer menu"
+msgstr "Meniu subsol"
+
+msgid "Bookmarks"
+msgstr "Semne de carte"
+
+#. translators: %s: author display name.
+msgid "Posts by %s"
+msgstr "Articole de %s"
+
+msgid "Articles in alphabetic order"
+msgstr "Articole în ordine alfabetică"
+
+msgid "Articles by category"
+msgstr "Articole după categorie"
+
+msgid "Articles by month"
+msgstr "Articole după lună"
+
+msgid "Articles by tags"
+msgstr "Articole după etichete"
+
+msgid "Editorial Home"
+msgstr "Pagină principală editorială"
+
+msgid "Wide page"
+msgstr "Pagină lată"
+
+msgid "Links"
+msgstr "Legături"
+
+msgid "Glossary"
+msgstr "Glosar"

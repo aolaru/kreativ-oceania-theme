@@ -15,6 +15,16 @@ function kreativ_core_setup() {
 	add_theme_support( 'responsive-embeds' );
 	add_theme_support( 'align-wide' );
 	add_theme_support(
+		'woocommerce',
+		array(
+			'thumbnail_image_width' => 480,
+			'single_image_width'    => 960,
+		)
+	);
+	add_theme_support( 'wc-product-gallery-zoom' );
+	add_theme_support( 'wc-product-gallery-lightbox' );
+	add_theme_support( 'wc-product-gallery-slider' );
+	add_theme_support(
 		'editor-color-palette',
 		array(
 			array(
@@ -88,6 +98,15 @@ function kreativ_script_enqueue() {
     wp_enqueue_style( 'kreativ-core', get_stylesheet_uri(), array(), $theme_version );
     wp_enqueue_style( 'kreativ-global', get_template_directory_uri() . '/css/kreativ-global.css', array( 'kreativ-core' ), $theme_version );
 
+    if ( class_exists( 'WooCommerce' ) ) {
+        wp_enqueue_style(
+            'kreativ-woocommerce',
+            get_template_directory_uri() . '/css/kreativ-woocommerce.css',
+            array( 'kreativ-core' ),
+            $theme_version
+        );
+    }
+
     if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
         wp_enqueue_script( 'comment-reply' );
     }
@@ -126,10 +145,11 @@ function kreativ_enqueue_page_assets() {
         'kreativ-dark-mode',
         'kreativCoreSettings',
         array(
-            'darkModeLabel' => __( 'Toggle dark mode', 'kreativ-core' ),
-            'submenuLabel'  => __( 'Toggle submenu', 'kreativ-core' ),
-            'menuLabel'     => __( 'Menu', 'kreativ-core' ),
-            'closeMenuLabel'=> __( 'Close menu', 'kreativ-core' ),
+            'darkModeEnabled' => kreativ_dark_mode_enabled(),
+            'darkModeLabel'   => __( 'Toggle dark mode', 'kreativ-core' ),
+            'submenuLabel'    => __( 'Toggle submenu', 'kreativ-core' ),
+            'menuLabel'       => __( 'Menu', 'kreativ-core' ),
+            'closeMenuLabel'  => __( 'Close menu', 'kreativ-core' ),
         )
     );
 
@@ -219,7 +239,7 @@ function kreativ_get_site_description() {
         return $description;
     }
 
-    return __( 'A lightweight, responsive WordPress site.', 'kreativ-core' );
+    return __( 'An editorial-first WordPress site.', 'kreativ-core' );
 }
 
 function kreativ_get_archive_heading() {
@@ -230,6 +250,35 @@ function kreativ_get_archive_heading() {
 
 function kreativ_get_archive_intro() {
     return trim( (string) get_theme_mod( 'kreativ_archive_intro', '' ) );
+}
+
+function kreativ_header_search_enabled() {
+    return (bool) get_theme_mod( 'kreativ_enable_header_search', true );
+}
+
+function kreativ_dark_mode_enabled() {
+    return (bool) get_theme_mod( 'kreativ_enable_dark_mode', true );
+}
+
+function kreativ_get_footer_copyright() {
+    $copyright = trim( (string) get_theme_mod( 'kreativ_footer_copyright', '' ) );
+
+    if ( '' === $copyright ) {
+        return sprintf(
+            /* translators: 1: current year, 2: site title. */
+            __( '© %1$s %2$s', 'kreativ-core' ),
+            gmdate( 'Y' ),
+            kreativ_get_site_title()
+        );
+    }
+
+    return strtr(
+        $copyright,
+        array(
+            '{year}'       => gmdate( 'Y' ),
+            '{site_title}' => kreativ_get_site_title(),
+        )
+    );
 }
 
 function kreativ_get_posts_index_heading() {
@@ -431,10 +480,42 @@ function kreativ_get_related_posts_query( $post_id, $posts_per_page = 4 ) {
 
 function kreativ_customize_register( $wp_customize ) {
     $wp_customize->add_section(
-        'kreativ_theme_options',
+        'kreativ_brand_options',
         array(
-            'title'    => __( 'Theme Options', 'kreativ-core' ),
+            'title'    => __( 'Brand', 'kreativ-core' ),
             'priority' => 160,
+        )
+    );
+
+    $wp_customize->add_section(
+        'kreativ_layout_options',
+        array(
+            'title'    => __( 'Layout', 'kreativ-core' ),
+            'priority' => 161,
+        )
+    );
+
+    $wp_customize->add_section(
+        'kreativ_header_options',
+        array(
+            'title'    => __( 'Header', 'kreativ-core' ),
+            'priority' => 162,
+        )
+    );
+
+    $wp_customize->add_section(
+        'kreativ_archive_options',
+        array(
+            'title'    => __( 'Archive and content', 'kreativ-core' ),
+            'priority' => 163,
+        )
+    );
+
+    $wp_customize->add_section(
+        'kreativ_footer_options',
+        array(
+            'title'    => __( 'Footer', 'kreativ-core' ),
+            'priority' => 164,
         )
     );
 
@@ -450,7 +531,7 @@ function kreativ_customize_register( $wp_customize ) {
         'kreativ_enable_theme_related_posts',
         array(
             'type'        => 'checkbox',
-            'section'     => 'kreativ_theme_options',
+            'section'     => 'kreativ_archive_options',
             'label'       => __( 'Show theme related posts on single posts', 'kreativ-core' ),
             'description' => __( 'Disable this if another plugin or custom system handles related posts.', 'kreativ-core' ),
         )
@@ -468,7 +549,7 @@ function kreativ_customize_register( $wp_customize ) {
         'kreativ_featured_category_slugs',
         array(
             'type'        => 'text',
-            'section'     => 'kreativ_theme_options',
+            'section'     => 'kreativ_archive_options',
             'label'       => __( 'Featured category slugs', 'kreativ-core' ),
             'description' => __( 'Optional comma-separated category slugs for the homepage sections. Leave empty to use the most active categories automatically.', 'kreativ-core' ),
         )
@@ -486,9 +567,27 @@ function kreativ_customize_register( $wp_customize ) {
         'kreativ_footer_text',
         array(
             'type'        => 'text',
-            'section'     => 'kreativ_theme_options',
+            'section'     => 'kreativ_footer_options',
             'label'       => __( 'Footer text', 'kreativ-core' ),
             'description' => __( 'Optional footer note shown below the footer menu.', 'kreativ-core' ),
+        )
+    );
+
+    $wp_customize->add_setting(
+        'kreativ_footer_copyright',
+        array(
+            'default'           => '',
+            'sanitize_callback' => 'sanitize_text_field',
+        )
+    );
+
+    $wp_customize->add_control(
+        'kreativ_footer_copyright',
+        array(
+            'type'        => 'text',
+            'section'     => 'kreativ_footer_options',
+            'label'       => __( 'Copyright line', 'kreativ-core' ),
+            'description' => __( 'Leave empty for the default. Use {year} and {site_title} as dynamic placeholders.', 'kreativ-core' ),
         )
     );
 
@@ -504,7 +603,7 @@ function kreativ_customize_register( $wp_customize ) {
         'kreativ_archive_heading',
         array(
             'type'        => 'text',
-            'section'     => 'kreativ_theme_options',
+            'section'     => 'kreativ_archive_options',
             'label'       => __( 'Blog archive heading', 'kreativ-core' ),
             'description' => __( 'Optional heading for the main posts archive. Leave empty to use “Latest posts”.', 'kreativ-core' ),
         )
@@ -522,7 +621,7 @@ function kreativ_customize_register( $wp_customize ) {
         'kreativ_archive_intro',
         array(
             'type'        => 'textarea',
-            'section'     => 'kreativ_theme_options',
+            'section'     => 'kreativ_archive_options',
             'label'       => __( 'Blog archive introduction', 'kreativ-core' ),
             'description' => __( 'Optional introductory text below the main posts archive heading.', 'kreativ-core' ),
         )
@@ -532,7 +631,7 @@ function kreativ_customize_register( $wp_customize ) {
         'kreativ_accent_color',
         array(
             'default'           => '#c7184d',
-            'sanitize_callback' => 'sanitize_hex_color',
+            'sanitize_callback' => 'kreativ_sanitize_accent_color',
         )
     );
 
@@ -541,7 +640,7 @@ function kreativ_customize_register( $wp_customize ) {
             $wp_customize,
             'kreativ_accent_color',
             array(
-                'section' => 'kreativ_theme_options',
+                'section' => 'kreativ_brand_options',
                 'label'   => __( 'Accent color', 'kreativ-core' ),
             )
         )
@@ -559,7 +658,7 @@ function kreativ_customize_register( $wp_customize ) {
         'kreativ_archive_density',
         array(
             'type'    => 'select',
-            'section' => 'kreativ_theme_options',
+            'section' => 'kreativ_layout_options',
             'label'   => __( 'Archive spacing', 'kreativ-core' ),
             'choices' => array(
                 'comfortable' => __( 'Comfortable', 'kreativ-core' ),
@@ -580,13 +679,110 @@ function kreativ_customize_register( $wp_customize ) {
         'kreativ_style_variation',
         array(
             'type'        => 'select',
-            'section'     => 'kreativ_theme_options',
+            'section'     => 'kreativ_brand_options',
             'label'       => __( 'Design variation', 'kreativ-core' ),
             'description' => __( 'Choose the default visual direction for the theme.', 'kreativ-core' ),
             'choices'     => array(
                 'journal'   => __( 'Journal', 'kreativ-core' ),
                 'studio'    => __( 'Studio', 'kreativ-core' ),
                 'portfolio' => __( 'Portfolio', 'kreativ-core' ),
+            ),
+        )
+    );
+
+    $wp_customize->add_setting(
+        'kreativ_enable_header_search',
+        array(
+            'default'           => true,
+            'sanitize_callback' => 'rest_sanitize_boolean',
+        )
+    );
+
+    $wp_customize->add_control(
+        'kreativ_enable_header_search',
+        array(
+            'type'        => 'checkbox',
+            'section'     => 'kreativ_header_options',
+            'label'       => __( 'Show search in the header', 'kreativ-core' ),
+            'description' => __( 'The search form remains available on search and no-results pages.', 'kreativ-core' ),
+        )
+    );
+
+    $wp_customize->add_setting(
+        'kreativ_enable_sticky_header',
+        array(
+            'default'           => true,
+            'sanitize_callback' => 'rest_sanitize_boolean',
+        )
+    );
+
+    $wp_customize->add_control(
+        'kreativ_enable_sticky_header',
+        array(
+            'type'        => 'checkbox',
+            'section'     => 'kreativ_header_options',
+            'label'       => __( 'Keep header visible while scrolling', 'kreativ-core' ),
+        )
+    );
+
+    $wp_customize->add_setting(
+        'kreativ_enable_dark_mode',
+        array(
+            'default'           => true,
+            'sanitize_callback' => 'rest_sanitize_boolean',
+        )
+    );
+
+    $wp_customize->add_control(
+        'kreativ_enable_dark_mode',
+        array(
+            'type'        => 'checkbox',
+            'section'     => 'kreativ_brand_options',
+            'label'       => __( 'Enable the dark mode switch', 'kreativ-core' ),
+            'description' => __( 'Visitors can choose a dark appearance without changing their system preference.', 'kreativ-core' ),
+        )
+    );
+
+    $wp_customize->add_setting(
+        'kreativ_reading_width',
+        array(
+            'default'           => 'standard',
+            'sanitize_callback' => 'kreativ_sanitize_reading_width',
+        )
+    );
+
+    $wp_customize->add_control(
+        'kreativ_reading_width',
+        array(
+            'type'        => 'select',
+            'section'     => 'kreativ_layout_options',
+            'label'       => __( 'Reading width', 'kreativ-core' ),
+            'description' => __( 'Controls the line length for pages and single posts.', 'kreativ-core' ),
+            'choices'     => array(
+                'narrow'   => __( 'Narrow', 'kreativ-core' ),
+                'standard' => __( 'Standard', 'kreativ-core' ),
+                'wide'     => __( 'Wide', 'kreativ-core' ),
+            ),
+        )
+    );
+
+    $wp_customize->add_setting(
+        'kreativ_type_scale',
+        array(
+            'default'           => 'standard',
+            'sanitize_callback' => 'kreativ_sanitize_type_scale',
+        )
+    );
+
+    $wp_customize->add_control(
+        'kreativ_type_scale',
+        array(
+            'type'        => 'select',
+            'section'     => 'kreativ_layout_options',
+            'label'       => __( 'Reading type size', 'kreativ-core' ),
+            'choices'     => array(
+                'standard' => __( 'Standard', 'kreativ-core' ),
+                'large'    => __( 'Large', 'kreativ-core' ),
             ),
         )
     );
@@ -602,9 +798,75 @@ function kreativ_sanitize_style_variation( $value ) {
     return in_array( $value, array( 'journal', 'studio', 'portfolio' ), true ) ? $value : 'journal';
 }
 
+function kreativ_sanitize_reading_width( $value ) {
+    return in_array( $value, array( 'narrow', 'standard', 'wide' ), true ) ? $value : 'standard';
+}
+
+function kreativ_sanitize_type_scale( $value ) {
+    return in_array( $value, array( 'standard', 'large' ), true ) ? $value : 'standard';
+}
+
+function kreativ_sanitize_accent_color( $value ) {
+    $color = sanitize_hex_color( $value );
+
+    if ( ! $color || ! kreativ_color_meets_contrast( $color, '#ffffff', 4.5 ) ) {
+        return '#c7184d';
+    }
+
+    return $color;
+}
+
+function kreativ_color_meets_contrast( $foreground, $background, $minimum_ratio ) {
+    $foreground_rgb = kreativ_hex_to_rgb( $foreground );
+    $background_rgb = kreativ_hex_to_rgb( $background );
+
+    if ( ! $foreground_rgb || ! $background_rgb ) {
+        return false;
+    }
+
+    $foreground_luminance = kreativ_relative_luminance( $foreground_rgb );
+    $background_luminance = kreativ_relative_luminance( $background_rgb );
+    $ratio                = ( max( $foreground_luminance, $background_luminance ) + 0.05 ) / ( min( $foreground_luminance, $background_luminance ) + 0.05 );
+
+    return $ratio >= $minimum_ratio;
+}
+
+function kreativ_hex_to_rgb( $color ) {
+    $color = ltrim( (string) $color, '#' );
+
+    if ( 6 !== strlen( $color ) || ! ctype_xdigit( $color ) ) {
+        return false;
+    }
+
+    return array(
+        hexdec( substr( $color, 0, 2 ) ),
+        hexdec( substr( $color, 2, 2 ) ),
+        hexdec( substr( $color, 4, 2 ) ),
+    );
+}
+
+function kreativ_relative_luminance( $rgb ) {
+    $channels = array_map(
+        static function( $channel ) {
+            $channel /= 255;
+
+            return $channel <= 0.03928 ? $channel / 12.92 : pow( ( $channel + 0.055 ) / 1.055, 2.4 );
+        },
+        $rgb
+    );
+
+    return ( 0.2126 * $channels[0] ) + ( 0.7152 * $channels[1] ) + ( 0.0722 * $channels[2] );
+}
+
 function kreativ_add_theme_option_body_classes( $classes ) {
     $classes[] = 'kreativ-archive-density-' . sanitize_html_class( get_theme_mod( 'kreativ_archive_density', 'comfortable' ) );
     $classes[] = 'kreativ-style-' . sanitize_html_class( get_theme_mod( 'kreativ_style_variation', 'journal' ) );
+    $classes[] = 'kreativ-reading-width-' . sanitize_html_class( get_theme_mod( 'kreativ_reading_width', 'standard' ) );
+    $classes[] = 'kreativ-type-scale-' . sanitize_html_class( get_theme_mod( 'kreativ_type_scale', 'standard' ) );
+
+    if ( ! get_theme_mod( 'kreativ_enable_sticky_header', true ) ) {
+        $classes[] = 'kreativ-header-is-static';
+    }
 
     if ( kreativ_get_custom_accent_color() ) {
         $classes[] = 'kreativ-has-custom-accent';
@@ -615,14 +877,14 @@ function kreativ_add_theme_option_body_classes( $classes ) {
 add_filter( 'body_class', 'kreativ_add_theme_option_body_classes' );
 
 function kreativ_get_custom_accent_color() {
-    return sanitize_hex_color( get_theme_mod( 'kreativ_accent_color', false ) );
+    return kreativ_sanitize_accent_color( get_theme_mod( 'kreativ_accent_color', '#c7184d' ) );
 }
 
 function kreativ_add_theme_option_styles() {
     $accent_color = kreativ_get_custom_accent_color();
 
     if ( $accent_color ) {
-        wp_add_inline_style( 'kreativ-core', 'body.kreativ-has-custom-accent { --color-brand: ' . $accent_color . '; }' );
+        wp_add_inline_style( 'kreativ-core', 'body.kreativ-has-custom-accent:not(.dark-mode) { --color-brand: ' . $accent_color . ' !important; }' );
     }
 }
 add_action( 'wp_enqueue_scripts', 'kreativ_add_theme_option_styles', 20 );
@@ -639,6 +901,10 @@ function kreativ_add_category_body_class( $classes ) {
 add_filter( 'body_class', 'kreativ_add_category_body_class' );
 
 function kreativ_print_dark_mode_bootstrap() {
+    if ( ! kreativ_dark_mode_enabled() ) {
+        return;
+    }
+
     ?>
     <script>
     try {

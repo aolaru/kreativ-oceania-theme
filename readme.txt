@@ -3,12 +3,12 @@ Contributors: andreiolaru
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.23
+Stable tag: 1.1.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, portfolio, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready
 
-A lightweight, responsive WordPress theme for editorial sites, blogs, portfolios, and content-driven websites.
+An editorial-first, WooCommerce-ready WordPress theme for publications, portfolios, studios, and content-driven shops.
 
 == Description ==
 
@@ -23,8 +23,11 @@ It includes:
 * optional built-in related posts for single posts
 * dark mode
 * category-driven editorial layouts
-* six Gutenberg patterns for editorial, case-study, quote, and newsletter content
+* ten Gutenberg patterns for editorial, portfolio, journal, product, contact, and newsletter content
 * Journal, Studio, and Portfolio design variations
+* WooCommerce catalog, product, cart, checkout, and account styling
+* adjustable reading width, type size, header search, sticky header, and dark-mode controls
+* a bundled Romanian interface translation
 
 == Installation ==
 
@@ -38,21 +41,37 @@ It includes:
 
 = How do I control the homepage sections? =
 
-Use `Appearance > Customize > Theme Options` and set `Featured category slugs` to a comma-separated list. If left empty, the theme uses the most active categories automatically.
+Use `Appearance > Customize > Archive and content` and set `Featured category slugs` to a comma-separated list. If left empty, the theme uses the most active categories automatically.
 
 = Can I disable the theme related posts section? =
 
-Yes. Use `Appearance > Customize > Theme Options` and disable `Show theme related posts on single posts`.
+Yes. Use `Appearance > Customize > Archive and content` and disable `Show theme related posts on single posts`.
 
 = How do I change the visual style? =
 
-Use `Appearance > Customize > Theme Options` and select a design variation. Journal is the default editorial style, while Studio and Portfolio offer warmer and more structured alternatives.
+Use `Appearance > Customize > Brand` and select a design variation. Journal is the default editorial style, while Studio and Portfolio offer warmer and more structured alternatives.
+
+= Does Kreativ Core support WooCommerce? =
+
+Yes. Install and activate WooCommerce to use the theme's catalog, product, cart, checkout, and account styling. The theme supports both WooCommerce blocks and classic WooCommerce templates.
+
+= Can I customize the copyright line? =
+
+Yes. Use `Appearance > Customize > Footer`. Leave the Copyright line empty for the default, or use `{year}` and `{site_title}` as dynamic placeholders.
+
+= Which translations are included? =
+
+Kreativ Core includes a Romanian translation for visitor-facing and Customizer interface text. The `kreativ-core.pot` template is included for all other locales and WordPress.org language packs.
 
 == Privacy ==
 
 Kreativ Core does not set cookies or send visitor data to external services. The optional dark mode preference is stored only in the visitor's browser localStorage under the `kreativ-dark` key.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+
+Adds WooCommerce support, ten editorial patterns, safer design controls, editor design tokens, and a release-quality test baseline.
 
 = 1.0.22 =
 
@@ -79,6 +98,13 @@ Prevents the header fallback navigation from expanding with nested pages and sco
 Adds dedicated archive handling, generic fixed-ratio post-card media, improved landmarks and multi-level navigation, and earlier accessible dark-mode initialization.
 
 == Changelog ==
+
+= 1.1.0 =
+
+* added WooCommerce product-gallery support and responsive catalog, product, cart, checkout, and account styling
+* expanded the pattern library to ten native Gutenberg patterns, including home, journal, product, and contact compositions
+* reorganized Customizer controls and added settings for header search, sticky navigation, reading width, type size, and dark mode
+* added theme.json editor tokens, visible focus styles, reduced-motion support, accessible custom accent validation, and release-quality checks
 
 = 1.0.22 =
 

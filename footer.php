@@ -16,7 +16,7 @@
             <?php endif; ?>
 
 			<p class="kreativ-footer-meta">
-                &copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php echo esc_html( kreativ_get_site_title() ); ?>
+                <?php echo esc_html( kreativ_get_footer_copyright() ); ?>
                 <?php
                 $footer_text = trim( (string) get_theme_mod( 'kreativ_footer_text', '' ) );
                 if ( '' !== $footer_text ) :

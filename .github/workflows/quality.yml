@@ -1,0 +1,32 @@
+name: Theme quality
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  static-checks:
+    name: Static checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the theme
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '7.4'
+
+      - name: Install gettext tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes gettext
+
+      - name: Lint PHP files
+        run: find . -path './.git' -prune -o -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Validate release structure
+        run: php scripts/validate-theme.php
+
+      - name: Validate Romanian translation
+        run: scripts/check-translations.sh

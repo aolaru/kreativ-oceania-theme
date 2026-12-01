@@ -3,8 +3,8 @@ Theme Name: Kreativ Core
 Theme URI: https://kreativwp.com/themes/kreativ-core/
 Author: Kreativ WP
 Author URI: https://kreativwp.com/
-Description: A lightweight, responsive WordPress theme for editorial sites, blogs, portfolios, and content-driven websites.
-Version: 1.0.23
+Description: An editorial-first, WooCommerce-ready WordPress theme for publications, portfolios, studios, and content-driven shops.
+Version: 1.1.0
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -80,6 +80,33 @@ textarea {
   font: inherit;
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.kreativ-skip-link {
+  position: fixed;
+  z-index: 2000;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.6rem 0.85rem;
+  color: #fff;
+  background: var(--color-brand);
+  transform: translateY(-150%);
+  transition: transform 0.2s ease;
+}
+
+.kreativ-skip-link:focus {
+  color: #fff;
+  transform: translateY(0);
+}
+
 .container {
   width: min(100% - 2rem, 1320px);
   margin-right: auto;
@@ -103,6 +130,10 @@ textarea {
   right: 0;
   left: 0;
   z-index: 1030;
+}
+
+.kreativ-header-is-static .kreativ-header {
+  position: static;
 }
 
 .kreativ-site-nav {
@@ -616,6 +647,27 @@ body.dark-mode .kreativ-footer {
   font-size: 1.15rem;
 }
 
+.kreativ-reading-width-narrow .kreativ-entry-content,
+.kreativ-reading-width-narrow .kreativ-entry-footer,
+.kreativ-reading-width-narrow .kreativ-entry-navigation,
+.kreativ-reading-width-narrow .post_comments,
+.kreativ-reading-width-narrow .kreativ-related-posts {
+  max-width: 40rem;
+}
+
+.kreativ-reading-width-wide .kreativ-entry-content,
+.kreativ-reading-width-wide .kreativ-entry-footer,
+.kreativ-reading-width-wide .kreativ-entry-navigation,
+.kreativ-reading-width-wide .post_comments,
+.kreativ-reading-width-wide .kreativ-related-posts {
+  max-width: 50rem;
+}
+
+.kreativ-type-scale-large .kreativ-entry-content {
+  font-size: 1.25rem;
+  line-height: 1.7;
+}
+
 .kreativ-entry-content > * + * {
   margin-top: 1.5rem;
 }
@@ -848,7 +900,10 @@ body.dark-mode .kreativ-footer {
 .kreativ-pattern-introduction,
 .kreativ-pattern-feature,
 .kreativ-pattern-case-study,
-.kreativ-pattern-newsletter {
+.kreativ-pattern-newsletter,
+.kreativ-pattern-home-hero,
+.kreativ-pattern-product-spotlight,
+.kreativ-pattern-contact {
   max-width: 62rem;
   margin: clamp(2.5rem, 6vw, 6rem) auto;
   padding: clamp(2rem, 5vw, 5rem);
@@ -860,6 +915,17 @@ body.dark-mode .kreativ-footer {
   max-width: 48rem;
   padding: 0;
   background: transparent;
+}
+
+.kreativ-pattern-home-hero {
+  max-width: 82.5rem;
+  min-height: 34rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--color-brand) 14%, transparent), transparent 56%),
+    color-mix(in srgb, var(--color-bg) 92%, var(--color-brand));
 }
 
 .kreativ-pattern-kicker {
@@ -874,7 +940,11 @@ body.dark-mode .kreativ-footer {
 .kreativ-pattern-introduction h1,
 .kreativ-pattern-feature h2,
 .kreativ-pattern-case-study h2,
-.kreativ-pattern-newsletter h2 {
+.kreativ-pattern-newsletter h2,
+.kreativ-pattern-home-hero h1,
+.kreativ-pattern-product-spotlight h2,
+.kreativ-pattern-contact h2,
+.kreativ-pattern-journal-query h2 {
   max-width: 16ch;
   margin: 0 0 1.5rem;
   color: var(--color-text);
@@ -908,6 +978,55 @@ body.dark-mode .kreativ-footer {
   font-size: 1.1rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+
+.kreativ-pattern-journal-query {
+  max-width: 82.5rem;
+  margin: clamp(3rem, 7vw, 7rem) auto;
+}
+
+.kreativ-pattern-journal-query > h2 {
+  margin: 0 0 2rem;
+}
+
+.kreativ-pattern-journal-query .wp-block-post-template {
+  gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+.kreativ-pattern-journal-query .wp-block-post-title {
+  margin: 1rem 0 0.5rem;
+  color: var(--color-text);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.4rem, 2vw, 2rem);
+  line-height: 1.05;
+}
+
+.kreativ-pattern-journal-query .wp-block-post-date {
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.kreativ-pattern-product-spotlight,
+.kreativ-pattern-contact {
+  max-width: 82.5rem;
+}
+
+.kreativ-pattern-product-spotlight .wp-block-columns,
+.kreativ-pattern-contact .wp-block-columns {
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+.kreativ-pattern-product-placeholder {
+  display: grid;
+  min-height: 20rem;
+  place-items: center;
+  padding: 2rem;
+  color: var(--color-muted);
+  background: color-mix(in srgb, var(--color-text) 7%, var(--color-bg));
+  text-align: center;
 }
 
 .kreativ-pattern-quote {
@@ -1105,6 +1224,10 @@ body.dark-mode .kreativ-footer {
     grid-template-columns: 1fr;
     gap: 1.5rem;
   }
+
+  .kreativ-pattern-home-hero {
+    min-height: 28rem;
+  }
 }
 
 @media (max-width: 782px) {
@@ -1126,6 +1249,28 @@ body.dark-mode .kreativ-footer {
 @media (max-width: 479.98px) {
   .row {
     grid-template-columns: 1fr;
+  }
+
+  .kreativ-logo a {
+    gap: 0.45rem;
+  }
+
+  .kreativ-logo-text {
+    max-width: 13ch;
+    font-size: 0.95rem;
+    line-height: 1.05;
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
 

@@ -1,6 +1,13 @@
 Repository History
 ------------------
 
+version 1.1.0 (November 2026)
+
+- added native WooCommerce support, including product-gallery features and responsive catalog, product, cart, checkout, and account styling
+- expanded the native Gutenberg pattern library from six to ten with home, journal, product, and studio-contact compositions
+- reorganized Customizer controls and added header-search, sticky-header, reading-width, type-scale, and dark-mode settings
+- added theme.json design tokens, visible focus styles, reduced-motion handling, custom accent contrast protection, and automated release validation
+
 version 1.0.23 (November 2026)
 
 - ensured long page and post titles wrap within the viewport without creating horizontal scrolling

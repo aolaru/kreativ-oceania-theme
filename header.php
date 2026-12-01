@@ -44,9 +44,11 @@
             </button>
 
             <nav id="site-navigation" class="kreativ-site-navigation kreativ-offcanvas" aria-label="<?php echo esc_attr__( 'Primary Menu', 'kreativ-core' ); ?>">
-                <div class="kreativ-search">
-                    <?php get_search_form(); ?>
-                </div>
+                <?php if ( kreativ_header_search_enabled() ) : ?>
+                    <div class="kreativ-search">
+                        <?php get_search_form(); ?>
+                    </div>
+                <?php endif; ?>
 
                 <div class="kreativ-hdr-right">
                     <?php

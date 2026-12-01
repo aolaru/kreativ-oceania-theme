@@ -12,7 +12,7 @@
 }
 
 .editor-styles-wrapper .wp-block[data-align="wide"] {
-  max-width: 62rem;
+  max-width: 82.5rem;
 }
 
 .editor-styles-wrapper .wp-block[data-align="full"] {
@@ -56,7 +56,10 @@
 .editor-styles-wrapper .kreativ-pattern-introduction,
 .editor-styles-wrapper .kreativ-pattern-feature,
 .editor-styles-wrapper .kreativ-pattern-case-study,
-.editor-styles-wrapper .kreativ-pattern-newsletter {
+.editor-styles-wrapper .kreativ-pattern-newsletter,
+.editor-styles-wrapper .kreativ-pattern-home-hero,
+.editor-styles-wrapper .kreativ-pattern-product-spotlight,
+.editor-styles-wrapper .kreativ-pattern-contact {
   padding: clamp(2rem, 5vw, 5rem);
   background: color-mix(in srgb, #fff 92%, var(--kreativ-editor-accent));
 }
@@ -77,7 +80,32 @@
 .editor-styles-wrapper .kreativ-pattern-feature h2,
 .editor-styles-wrapper .kreativ-pattern-case-study h2,
 .editor-styles-wrapper .kreativ-pattern-newsletter h2,
+.editor-styles-wrapper .kreativ-pattern-home-hero h1,
+.editor-styles-wrapper .kreativ-pattern-product-spotlight h2,
+.editor-styles-wrapper .kreativ-pattern-contact h2,
+.editor-styles-wrapper .kreativ-pattern-journal-query h2,
 .editor-styles-wrapper .kreativ-pattern-quote p {
   font-family: Georgia, "Times New Roman", serif;
   line-height: 1;
+}
+
+.editor-styles-wrapper .kreativ-pattern-home-hero {
+  min-height: 28rem;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--kreativ-editor-accent) 14%, transparent), transparent 56%),
+    color-mix(in srgb, #fff 92%, var(--kreativ-editor-accent));
+}
+
+.editor-styles-wrapper .kreativ-pattern-journal-query {
+  max-width: 82.5rem;
+}
+
+.editor-styles-wrapper .kreativ-pattern-product-placeholder {
+  display: grid;
+  min-height: 14rem;
+  place-items: center;
+  padding: 2rem;
+  color: #6c757d;
+  background: #f3f3f3;
+  text-align: center;
 }
