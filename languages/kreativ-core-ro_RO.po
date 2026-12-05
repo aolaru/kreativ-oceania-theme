@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Kreativ Core 1.1.0\n"
+"Project-Id-Version: Kreativ Core 1.1.1\n"
 "Report-Msgid-Bugs-To: https://kreativwp.com/\n"
 "POT-Creation-Date: 2026-12-01 00:00+0200\n"
 "PO-Revision-Date: 2026-12-01 00:00+0200\n"
