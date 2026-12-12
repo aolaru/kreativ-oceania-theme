@@ -43,7 +43,7 @@
                 <span data-kreativ-menu-label><?php esc_html_e( 'Menu', 'kreativ-core' ); ?></span>
             </button>
 
-            <nav id="site-navigation" class="kreativ-site-navigation kreativ-offcanvas" aria-label="<?php echo esc_attr__( 'Primary Menu', 'kreativ-core' ); ?>">
+            <nav id="site-navigation" class="kreativ-site-navigation kreativ-offcanvas<?php echo kreativ_header_search_enabled() ? '' : ' kreativ-navigation-no-search'; ?>" aria-label="<?php echo esc_attr__( 'Primary Menu', 'kreativ-core' ); ?>">
                 <?php if ( kreativ_header_search_enabled() ) : ?>
                     <div class="kreativ-search">
                         <?php get_search_form(); ?>

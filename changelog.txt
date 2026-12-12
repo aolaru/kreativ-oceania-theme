@@ -1,6 +1,12 @@
 Repository History
 ------------------
 
+version 1.1.2 (December 2026)
+
+- fixed design variation accent colors and desktop navigation alignment when header search is disabled
+- improved WooCommerce breadcrumb and sale-price contrast, removed the unused fallback sidebar, and corrected comment heading levels
+- improved dark-mode WooCommerce button contrast and checkout focus visibility
+
 version 1.1.1 (December 2026)
 
 - corrected muted footer text contrast to meet WCAG AA requirements

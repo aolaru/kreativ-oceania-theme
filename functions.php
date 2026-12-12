@@ -90,6 +90,11 @@ function kreativ_core_setup() {
 
 add_action( 'after_setup_theme', 'kreativ_core_setup' );
 
+function kreativ_remove_woocommerce_fallback_sidebar() {
+    remove_action( 'woocommerce_sidebar', 'woocommerce_get_sidebar', 10 );
+}
+add_action( 'wp', 'kreativ_remove_woocommerce_fallback_sidebar' );
+
 require_once get_template_directory() . '/inc/patterns.php';
 
 function kreativ_script_enqueue() {
@@ -630,7 +635,7 @@ function kreativ_customize_register( $wp_customize ) {
     $wp_customize->add_setting(
         'kreativ_accent_color',
         array(
-            'default'           => '#c7184d',
+            'default'           => '',
             'sanitize_callback' => 'kreativ_sanitize_accent_color',
         )
     );
@@ -809,8 +814,16 @@ function kreativ_sanitize_type_scale( $value ) {
 function kreativ_sanitize_accent_color( $value ) {
     $color = sanitize_hex_color( $value );
 
-    if ( ! $color || ! kreativ_color_meets_contrast( $color, '#ffffff', 4.5 ) ) {
-        return '#c7184d';
+    if ( ! $color ) {
+        return '';
+    }
+
+    if ( 4 === strlen( $color ) ) {
+        $color = '#' . $color[1] . $color[1] . $color[2] . $color[2] . $color[3] . $color[3];
+    }
+
+    if ( ! kreativ_color_meets_contrast( $color, '#ffffff', 4.5 ) ) {
+        return '';
     }
 
     return $color;
@@ -877,7 +890,7 @@ function kreativ_add_theme_option_body_classes( $classes ) {
 add_filter( 'body_class', 'kreativ_add_theme_option_body_classes' );
 
 function kreativ_get_custom_accent_color() {
-    return kreativ_sanitize_accent_color( get_theme_mod( 'kreativ_accent_color', '#c7184d' ) );
+    return kreativ_sanitize_accent_color( get_theme_mod( 'kreativ_accent_color', '' ) );
 }
 
 function kreativ_add_theme_option_styles() {

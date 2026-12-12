@@ -5,6 +5,10 @@
   font-size: 0.9rem;
 }
 
+.woocommerce .woocommerce-breadcrumb a {
+  color: var(--color-muted);
+}
+
 .woocommerce .page-title,
 .woocommerce-products-header__title {
   margin: 0 0 2rem;
@@ -73,6 +77,13 @@
 .woocommerce div.product span.price {
   color: var(--color-brand);
   font-weight: 700;
+}
+
+.woocommerce ul.products li.product .price del,
+.woocommerce div.product p.price del,
+.woocommerce div.product span.price del {
+  color: var(--color-text);
+  opacity: 1;
 }
 
 .woocommerce span.onsale {
@@ -182,6 +193,19 @@
   color: #fff;
   background: var(--color-accent);
   border-color: var(--color-accent);
+}
+
+body.dark-mode .woocommerce a.button,
+body.dark-mode .woocommerce button.button,
+body.dark-mode .woocommerce input.button,
+body.dark-mode .woocommerce #respond input#submit,
+body.dark-mode .wc-block-components-button {
+  color: #0e0e10;
+}
+
+body .wc-block-components-button:focus-visible {
+  outline: 3px solid var(--color-accent) !important;
+  outline-offset: 3px;
 }
 
 .woocommerce .woocommerce-message,

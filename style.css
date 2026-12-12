@@ -4,7 +4,7 @@ Theme URI: https://kreativwp.com/themes/kreativ-core/
 Author: Kreativ WP
 Author URI: https://kreativwp.com/
 Description: An editorial-first, WooCommerce-ready WordPress theme for publications, portfolios, studios, and content-driven shops.
-Version: 1.1.1
+Version: 1.1.2
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -152,10 +152,20 @@ textarea:focus-visible,
   gap: 2rem;
 }
 
+.kreativ-site-navigation.kreativ-navigation-no-search {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .kreativ-hdr-right {
   display: flex;
   align-items: center;
   min-width: 0;
+}
+
+@media (min-width: 1200px) {
+  .kreativ-navigation-no-search .kreativ-hdr-right {
+    justify-content: flex-end;
+  }
 }
 
 .kreativ-logo {
